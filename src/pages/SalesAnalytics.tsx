@@ -128,7 +128,7 @@ export default function SalesAnalytics({ onNotify }: SalesAnalyticsProps) {
                   <XAxis dataKey="date" stroke="var(--text-muted)" fontSize={11} />
                   <YAxis stroke="var(--text-muted)" fontSize={12} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(val: number) => [formatCurrency(val), 'Revenue']} />
-                  <Area type="monotone" dataKey="revenue" stroke="#3b82f6" fill="#3b82f6" fillOpacity={0.22} strokeWidth={2} />
+                  <Area type="monotone" dataKey="revenue" stroke="#3b82f6" fill="#3b82f6" fillOpacity={0.22} strokeWidth={2} isAnimationActive={false} />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -147,7 +147,7 @@ export default function SalesAnalytics({ onNotify }: SalesAnalyticsProps) {
                   <XAxis dataKey="month" stroke="var(--text-muted)" fontSize={12} />
                   <YAxis stroke="var(--text-muted)" fontSize={12} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(val: number) => [formatCurrency(val), 'Profit']} />
-                  <Line type="monotone" dataKey="profit" stroke="#10b981" strokeWidth={2.5} dot={{ r: 4 }} />
+                  <Line type="monotone" dataKey="profit" stroke="#10b981" strokeWidth={2.5} dot={{ r: 4 }} isAnimationActive={false} />
                 </LineChart>
               </ResponsiveContainer>
             ) : (
@@ -166,7 +166,7 @@ export default function SalesAnalytics({ onNotify }: SalesAnalyticsProps) {
                   <XAxis dataKey="month" stroke="var(--text-muted)" fontSize={12} />
                   <YAxis stroke="var(--text-muted)" fontSize={12} />
                   <Tooltip contentStyle={tooltipStyle} />
-                  <Bar dataKey="orders" name="Orders" fill="#10b981" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="orders" name="Orders" fill="#10b981" radius={[5, 5, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
@@ -185,7 +185,7 @@ export default function SalesAnalytics({ onNotify }: SalesAnalyticsProps) {
                   <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={10} interval={0} angle={-18} textAnchor="end" height={54} />
                   <YAxis stroke="var(--text-muted)" fontSize={12} />
                   <Tooltip contentStyle={tooltipStyle} />
-                  <Bar dataKey="orders" name="Orders" fill="#f59e0b" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="orders" name="Orders" fill="#f59e0b" radius={[5, 5, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (

@@ -110,6 +110,7 @@ export default function ProductAnalytics({ onNotify }: ProductAnalyticsProps) {
                     innerRadius={56}
                     outerRadius={90}
                     paddingAngle={2}
+                    isAnimationActive={false}
                   >
                     {categoryData.map((entry) => (
                       <Cell key={entry.name} fill={categoryColors[entry.name] ?? '#64748b'} />
@@ -135,7 +136,7 @@ export default function ProductAnalytics({ onNotify }: ProductAnalyticsProps) {
                   <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={10} interval={0} angle={-22} textAnchor="end" height={60} />
                   <YAxis stroke="var(--text-muted)" fontSize={12} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(val: number) => [formatCurrency(val), 'Revenue']} />
-                  <Bar dataKey="revenue" fill="#10b981" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="revenue" fill="#10b981" radius={[5, 5, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (

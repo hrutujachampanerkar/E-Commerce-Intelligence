@@ -191,7 +191,7 @@ export function filterOrders(
   const query = search.trim().toLowerCase();
 
   return source.filter((order) => {
-    if (order.orderDate < cutoff) return false;
+    if (range !== '365' && order.orderDate < cutoff) return false;
     if (category !== 'All' && order.category !== category) return false;
     if (region !== 'All' && order.region !== region) return false;
     if (status !== 'All' && order.status !== status) return false;
@@ -213,6 +213,7 @@ export function filterPreviousPeriod(
   category: string,
   region: string
 ): Order[] {
+  if (range === '365') return [];
   const days = Number(range);
   const currentStart = new Date(DATASET_END_DATE);
   currentStart.setDate(currentStart.getDate() - days);

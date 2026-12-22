@@ -131,7 +131,7 @@ export default function OverviewDashboard({ onNotify }: OverviewDashboardProps) 
                   <XAxis dataKey="month" stroke="var(--text-muted)" fontSize={12} />
                   <YAxis stroke="var(--text-muted)" fontSize={12} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(val: number) => [formatCurrency(val), 'Revenue']} />
-                  <Area type="monotone" dataKey="revenue" stroke="#3b82f6" strokeWidth={2.5} fill="url(#revGrad)" />
+                  <Area type="monotone" dataKey="revenue" stroke="#3b82f6" strokeWidth={2.5} fill="url(#revGrad)" isAnimationActive={false} />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -155,6 +155,7 @@ export default function OverviewDashboard({ onNotify }: OverviewDashboardProps) 
                     innerRadius={58}
                     outerRadius={92}
                     paddingAngle={2}
+                    isAnimationActive={false}
                   >
                     {categoryData.map((entry) => (
                       <Cell key={entry.name} fill={categoryColors[entry.name] ?? '#64748b'} />
@@ -180,7 +181,7 @@ export default function OverviewDashboard({ onNotify }: OverviewDashboardProps) 
                   <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={12} />
                   <YAxis stroke="var(--text-muted)" fontSize={12} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(val: number) => [formatCurrency(val), 'Revenue']} />
-                  <Bar dataKey="revenue" fill="#8b5cf6" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="revenue" fill="#8b5cf6" radius={[6, 6, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
@@ -200,8 +201,8 @@ export default function OverviewDashboard({ onNotify }: OverviewDashboardProps) 
                   <YAxis stroke="var(--text-muted)" fontSize={12} tickFormatter={(v) => `$${Math.round(v / 1000)}k`} />
                   <Tooltip contentStyle={tooltipStyle} formatter={(val: number) => formatCurrency(val)} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="revenue" name="Revenue" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="profit" name="Profit" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="revenue" name="Revenue" fill="#3b82f6" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                  <Bar dataKey="profit" name="Profit" fill="#10b981" radius={[4, 4, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
