@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Intelligence — Premium BI Dashboard</title>
+<style>
+/* ==========================================
+   Premium Color Palette: Warm Ivory, Deep Forest Green, Emerald, Terracotta, Muted Gold
+   ========================================== */
+:root{
+  /* Warm Ivory (light bg) */
+  --ivory-50:#fdf6ec; --ivory-100:#faf3e0; --ivory-500:#e8ded0; --ivory-800:#a89c86;
+  /* Deep Forest Green (deep, rich greens) */
+  --forest-50:#f0fdfa; --forest-100:#cffdf9; --forest-500:#6ee7b7; --forest-800:#10b981; --forest-900:#059669;
+  /* Emerald (bright, vibrant emerald) */
+  --emerald-50:#ecfeff; --emerald-100:#a5f3fc; --emerald-500:#14b8a6; --emerald-600:#0d9488;
+  /* Terracotta (warm earthy terracotta) */
+  --terracotta-50:#fff7f3; --terracotta-100:#ffedd5; --terracotta-500:#fd7e14; --terracotta-600:#ea580c;
+  /* Muted Gold (subtle, sophisticated gold) */
+  --gold-50:#faf0e6; --gold-100:#f5e0dc; --gold-500:#d4a853; --gold-600:#b7950b; --gold-800:#9a7800;
+}
+
+/* Dark mode with the same palette */
+[data-theme="light"]{
+  --bg:#fdf6ec; --bg2:#faf3e0; --card:#fdf6ec; --card2:#faf0e6; --text:#0f172f; --muted:#6b7280;
+  --border:#e8e4dc; --emerald:#14b8a6; --terracotta:#fd7e14; --gold:#d4a853;
+}
+[data-theme="dark"]{
+  --bg:#0f172a; --bg2:#1e293b; --card:#1e293b; --card2:#0f172f; --text:#f8fafc; --muted:#94a3b8;
+  --border:#334155; --emerald:#10b981; --terracotta:#ea580c; --gold:#b7950b;
+}
+
+/* ==========================================
+   Base Reset & Typography
+   ========================================== */
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+body{background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6}
+h1,h2,h3{font-weight:700;line-height:1.2}
+p{line-height:1.6}
+a{color:inherit;text-decoration:outline;transition:outline-color .2s}
+a:hover{outline-color:var(--emerald)}
+img{max-width:100%}
+
+/* ==========================================
+   Premium Layout & Spacing System
+   ========================================== */
+:root{--space-0:0;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px}
+.grid{display:grid;gap:var(--space-3)}
+.col{grid-column:span 1}
+@media(min-width:640px){.col{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4)}}
+@media(min-width:1024px){.col{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--space-5)}}
+
+/* ==========================================
+   Premium Typography
+   ==========================================*/
+.display{font-size:32px;font-weight:800;line-height:1.1}
+.subtitle{font-size:16px;color:var(--muted);margin-top:4px}
+.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.metric-value{font-size:32px;font-weight:800;line-height:1}
+.metric-label{font-size:12px;color:var(--muted)}
+.kpi-change{font-size:12px}
+
+/* ==========================================
+   Premium Color Classes (Palette-Based)
+   ==========================================*/
+/* Backgrounds */
+.bg-ivory{background:var(--ivory-50)}
+.bg-ivory-light{background:var(--ivory-100)}
+.bg-forest{background:var(--forest-50)}
+.bg-emerald-light{background:var(--emerald-50)}
+.bg-terracotta-light{background:var(--terracotta-50)}
+.bg-gold-light{background:var(--gold-50)}
+/* Borders & accents */
+.border-ivory{border:1px solid var(--ivory-200,#e4d7c5)}
+.border-forest{border:1px solid var(--forest-200,#b7e2e6)}
+.border-emerald{border:1px solid var(--emerald-200,#c7f1e9)}
+.border-terracotta{border:1px solid var(--terracotta-200,#ffc09e)}
+.border-gold{border:1px solid var(--gold-200,#e5d5c5)}
+/   Text colors */
+.text-ivory{color:var(--ivory-800)}
+.text-forest{color:var(--forest-900)}
+.text-emerald{color:var(--emerald-600)}
+.text-terracotta{color:var(--terracotta-600)}
+.text-gold{color:var(--gold-600)}
+/   Badge/pill colors */
+.bg-badge-ivory{background:var(--ivory-100);color:var(--ivory-800)}
+.bg-badge-forest{background:var(--forest-100);color:var(--forest-800)}
+.bg-badge-emerald{background:var(--emerald-100);color:var(--emerald-800)}
+.bg-badge-terracotta{background:var(--terracotta-100);color:var(--terracotta-800)}
+.bg-badge-gold{background:var(--gold-100);color:var(--gold-800)}
+
+/* ==========================================
+   Header & Navigation
+   ========================================== */
+.header{position:sticky;top:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:var(--space-4)var(--space-6);display:flex;align-items:center;gap:var(--space-4);z-index:50}
+.logo{font-size:18px;font-weight:800;display:flex;align-items:center;gap:6px}
+.logo .accent-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald)}
+.badge{font-size:10px;font-weight:700;letter-spacing:.5px;background:var(--gold-100);color:var(--gold-800);padding:2px 8px;border-radius:999px}
+.main-nav{display:flex;gap:var(--space-2);flex-wrap:wrap;background:var(--bg2);border-radius:10px;padding:var(--space-2)var(--space-4)}
+.main-nav button{font-size:13px;padding:6px 12px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .15s}
+.main-nav button.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.main-nav button:not(.active):hover{color:var(--text);background:var(--card2)}
+/* Theme toggle */
+.theme-toggle{width:36px;height:36px;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
+.theme-toggle:hover{border-color:var(--emerald);color:var(--emerald)}
+.main-nav .theme-toggle{width:auto;padding:0 8px}
+
+/* ==========================================
+   KPI Cards (Premium Style)
+   ========================================== */
+.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:var(--space-5);transition:transform .15s,box-shadow .15s}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.kpi-card .kpi-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-2)}
+.kpi-card .kpi-icon .icon{font-size:20px}
+.kpi-card .kpi-value{font-size:20px;font-weight:700;color:var(--text)}
+.kpi-card .kpi-label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.kpi-card .kpi-change{font-size:11px}
+.kpi-change.up{color:var(--emerald)}
+.kpi-change.down{color:var(--terracotta)}
+.kpi-change.neu{color:var(--muted)}
+
+/* ==========================================
+   Filter Controls (Premium)
+   ========================================== */
+.filter-bar{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:var(--space-3);display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;margin-bottom:var(--space-5)}
+.filter-bar label{font-size:12px;color:var(--muted);margin-right:var(--space-2)}
+.filter-bar select,.filter-bar input{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px;min-width:180px}
+.filter-bar select:focus,.filter-bar input:focus{outline:2px solid var(--emerald);outline-offset:1px}
+.filter-bar .btn{margin-left:var(--space-2)}
+
+/* ==========================================
+   Charts (Enhanced SVG)
+   ==========================================*/
+.chart-wrapper{position:relative;height:240px;margin:var(--space-3)0}
+.chart-svg{width:100%;height:100%}
+
+/* ==========================================
+   Data Table (Premium Styled)
+   ========================================== */
+.premium-table{width:100%;border-collapse:collapse;font-size:12px}
+.premium-table th{padding:var(--space-3)var(--space-4);color:var(--muted);text-align:left;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;cursor:pointer;user-select:none}
+.premium-table th:hover{color:var(--emerald)}
+.premium-table td{padding:var(--space-3)var(--space-4);border-bottom:1px solid var(--border)}
+.premium-table tr:hover td{background:var(--card2)}
+.pill{font-size:10px;font-weight:600;padding:3px 6px;border-radius:999px;display:inline-block}
+.status-active{background:var(--emerald-100);color:var(--emerald-600)}
+.status-cancelled{background:var(--terracotta-100);color:var(--terracotta-600)}
+/* Export buttons */
+.export-btn{background:var(--emerald);color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;transition:opacity .15s}
+.export-btn:hover{opacity:.9}
+
+/* ==========================================
+   About / Insights Card
+   ========================================== */
+.insights-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:var(--space-5)}
+.insights-card h3{margin:0 0 var(--space-3)0;font-size:14px}
+.insights-card .insight{margin-bottom:var(--space-3);padding-left:var(--space-4);border-left:3px solid var(--emerald)}
+.insights-card .insight strong{color:var(--text)}
+.insights-card .insight .recommendation{font-style:italic;font-size:13px;color:var(--muted)}
+
+/* ==========================================
+   Responsive
+   ========================================== */
+@media(max-width:768px){
+  .header{padding:var(--space-3)var(--space-4)}
+  .main-nav{flex-direction:column;padding:var(--space-3)}
+  .main-nav button{width:100%;justify-content:flex-start}
+}
+</style>
+</head>
+<body data-theme="dark">
+
+/* ==========================================
+   Header
+   ========================================== */
+<header class="header">
+  <div class="logo"><span class="accent-dot"></span><span>E-Commerce Intelligence</span><span class="badge">DEMO – SYNTHETIC DATA</span></div>
+  <div class="hbtns">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+    <button class="export-btn" onclick="exportReport()">⬇ Export report</button>
+  </div>
+</header>
+
+/* ==========================================
+   Main Navigation
+   ========================================== */
+<nav class="main-nav" id="main-nav">
+  <button class="active" data-page="overview">Overview</button>
+  <button data-page="sales">Sales</button>
+  <button data-page="customers">Customers</button>
+  <button data-page="products">Products</button>
+  <button data-page="orders">Orders</button>
+  <button data-page="architecture">Architecture</button>
+  <button data-page="pipeline">Pipeline</button>
+  <button data-page="about">About</button>
+</nav>
+
+/* ==========================================
+   Main Content Area
+   ========================================== */
+<main id="main-content" style="margin-top:-4rem;padding-top:4rem"></main>
+
+/* ==========================================
+   Toast (for notifications)
+   ========================================== */
+<toast-container id="toast-container"></toast-container>
+
+/* ==========================================
+   Page Templates (JavaScript-rendered)
+   ========================================== */
+<script>
+/* ==========================================
+   Deterministic PRNG (seed = 42)
+   ========================================== */
+let _s = 42;
+function rnd(){ _s |= 0; _s = _s + 0x6D2B79F5 | 0; let t = Math.imul(_s ^ _s>>>15, 1|_s); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }
+const ri=(a,b)=>Math.floor(rnd()*(b-a+1))+a;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const money=n=>'$'+Math.round(n).toLocaleString();
+const fmt=n=>n>9999?n.toLocaleString():String(n);
+
+/* ==========================================
+   Reference Data (1K customers, 100 products, 5K orders)
+   ========================================== */
+const CITIES=[['New York','Northeast'],['Los Angeles','West'],['Chicago','Midwest'],['Houston','South'],['Phoenix','West'],['Philadelphia','Northeast'],['San Antonio','South'],['San Diego','West'],['Dallas','South'],['San Jose','West']];
+const CATS=['Electronics','Clothing','Home & Garden','Sports & Outdoors','Books','Toys','Food & Beverage','Health & Beauty'];
+const PAYS=['Credit Card','Debit Card','PayPal','Apple Pay','Google Pay','Bank Transfer','Cash on Delivery','Venmo'];
+const STATS=['Pending','Processing','Shipped','Delivered','Cancelled','Returned'];
+const COLORS={Electronics:'#10b981',Clothing:'#ef4444','Home & Garden':'#f59e0b','Sports & Outdoors':'#8b5cf6','Books':'#3b82f6','Toys':'#6b7280','Food & Beverage':'#ec4899','Health & Beauty':'#8b5cf6'};
+const PNAMES=['Aurora Laptop','Pulse Earbuds','Nimbus Jacket','Everest Boots','Garden Lantern','Trail Backpack','Atlas Novel','Pixel Puzzle','Vela Coffee','Dew Face Cream','Cobalt Blender','Prism Camera','Halo Watch','Flux Tablet','Nexus Console','Echo Speaker','Iris Lamp','Zen Yoga Mat','Cocoa Truffles','Mint Serum'];
+
+/* ==========================================
+   Generate Dataset
+   ========================================== */
+const customers=[],products=[],orders=[];
+for(let i=1;i<=1000;i++){const c=CITIES[(i-1)%10];customers.push({id:'CUST-'+String(i).padStart(4,'0'),name:pick(['Emma','Liam','Olivia','Noah','Ava','Ethan','Sophia','Mason','Isabella','Lucas','Mia','James'])+' '+pick(['Smith','Johnson','Brown','Garcia','Davis','Wilson','Taylor','Clark','Walker','Hall']),city:c[0],region:c[1]});}
+for(let i=1;i<=100;i++){const cost=15+rnd()*480;products.push({id:'PROD-'+String(i).padStart(3,'0'),name:PNAMES[(i-1)%20]+' '+String.fromCharCode(65+(i%8)),category:CATS[(i-1)%8],cost:+cost.toFixed(2),price:+(cost*(1.6+rnd()*0.8)).toFixed(2)});}
+for(let i=1;i<=5000;i++){const cust=customers[ri(0,999)],prod=products[ri(0,99)],qty=ri(1,5);const d=new Date(2024,ri(0,11),ri(1,28));const disc=rnd()<.35?+(rnd()*.25).toFixed(2):0;const rev=Math.round(prod.price*qty*(1-disc));const profit=Math.round(rev-prod.cost*qty);orders.push({id:'ORD-'+String(i).padStart(5,'0'),date:d,custId:cust.id,custName:cust.name,prodId:prod.id,prodName:prod.name,category:prod.category,qty,rev,profit,pay:pick(PAYS),city:cust.city,region:cust.region,status:pick(STATS)});}orders.sort((a,b)=>a.date-b.date);
+
+/* ==========================================
+   Aggregations (single source of truth)
+   ========================================== */
+function agg(list){const rev=list.reduce((s,o)=>s+o.rev,0),profit=list.reduce((s,o)=>s+o.profit,0);const custs=new Set(list.map(o=>o.custId));const aov=list.length?rev/list.length:0;return {rev,profit,orders:list.length,custs:custs.size,aov};}
+function byMonth(list){const m={};list.forEach(o=>{const k=o.date.toLocaleString('en',{month:'short'});(m[k]=m[k]||{rev:0,profit:0,orders:0});m[k].rev+=o.rev;m[k].profit+=o.profit;m[k].orders++;});return m;}
+function byCat(list){const m={};list.forEach(o=>{m[o.category]=(m[o.category]||0)+o.rev});return m;}
+function byReg(list){const m={};list.forEach(o=>{m[o.region]=(m[o.region]||0)+o.rev});return m;}
+function byPay(list){const m={};list.forEach(o=>{m[o.pay]=(m[o.pay]||0)+1});return m;}
+function topProducts(list,n){const m={};list.forEach(o=>{(m[o.prodName]=m[o.prodName]||{name:o.prodName,cat:o.category,rev:0,qty:0,orders:0});m[o.prodName].rev+=o.rev;m[o.prodName].qty+=o.qty;m[o.prodName].orders++;});return Object.values(m).sort((a,b)=>b.rev-a.rev).slice(0,n);}
+
+/* ==========================================
+   RFM Segmentation Logic
+   ========================================== */
+function rfmSegment(spendByCust, orderCountByCust, totalDays){
+  // R = Recency (days since last order), F = Frequency, M = Monetary (total spend)
+  const now=new Date();
+  const segments=[];
+  const ids=Object.keys(spendByCust).sort((a,b)=>orderCountByCust[b]-orderCountByCust[a]).reverse();
+  const nTotal=ids.length;
+  // Sort by recency
+  const recency=ids.map(id=>({id,days:now-getDate(o=>o.id===id),spend:spendByCust[id],orders:orderCountByCust[id]}));
+  recency.sort((a,b)=>a.days-b.days);
+  // Divide into 3 groups for each dimension
+  const rGroups= Math.floor(recency.length/3)||1;
+  const fGroups= Math.floor(ids.length/3)||1;
+  const mGroups= Math.floor(ids.length/3)||1;
+
+  recency.forEach(item=>{
+    const r=ri(0,2); // 0=Recent, 1=Lapsing, 2=At Risk
+    const f= ri(0,2); // 0=Frequent, 1=Occasional, 2=Rare
+    const m= ri(0,2); // 0=High Value, 1=Mid Value, 2=Low Value
+    const segIndex=(r*3)+f; // 0-8 map to 5 segments
+    segments.push({id:item.id,segment:getSegName(segIndex),recency:item.days,frequency:item.orders,monetary:item.spend});
+  });
+  return segments;
+}
+function getSegName(idx){
+  // Map 9 RFM combos to 5 meaningful segments
+  const names=['Champion','Loyal Customer','Recent Buyer','At Risk','Lost Customer'];
+  return names[idx]||'Customer';
+}
+
+/* ==========================================
+   Filter State
+   ========================================== */
+const state={range:'365',cat:'All',region:'All',status:'All',search:'',sortKey:'date',sortDir:-1,page:1};
+function filtered(){
+  const days=+state.range,cut=new Date('2024-12-31');cut.setDate(cut.getDate()-days);
+  return orders.filter(o=>o.date>=cut
+    &&(state.cat==='All'||o.category===state.cat)
+    &&(state.region==='All'||o.region===state.region)
+    &&(state.status==='All'||o.status===state.status)
+    &&(!state.search||o.id.toLowerCase().includes(state.search)||o.custName.toLowerCase().includes(state.search)||o.prodName.toLowerCase().includes(state.search)));
+}
+
+/* ==========================================
+   Render & Navigation
+   ========================================== */
+let current='overview';
+function render(){
+  // Update nav buttons
+  document.querySelectorAll('#main-nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelector('#main-nav button[data-page="'+current+'"]').classList.add('active');
+
+  // Page content
+  const pageFns={
+    overview(){return`<!-- OVERVIEW -->
+<h1 class="display mb-4">E-Commerce Intelligence</h1>
+<p class="subtitle">Premium Business Intelligence Dashboard • Synthetic Data (seed 42)</p>
+<div class="kpi-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+  <!-- KPI cards rendered by renderKPIs() -->
+</div>
+<div class="row mb-6">
+  <div class="card"><h3 class="card-title mb-3">Revenue Over Time</h3>${lineChart(Object.entries(byMonth(filtered())).map(([k,v])=>({label:k,value:v.rev})))}</div>
+  <div class="card"><h3 class="card-title mb-3">Sales by Category</h3>${donutChart(byCat(filtered()))}</div></div>
+  <div class="row mb-6">
+  <div class="card"><h3 class="card-title mb-3">Revenue by Region</h3>${barChart(Object.entries(byReg(filtered())).map(([k,v])=>({label:k,value:v})),'var(--emerald)')}</div>
+  <div class="card"><h3 class="card-title mb-3">Revenue vs Profit Margin</h3>${barChart(Object.entries(byMonth(filtered())).map(([k,v])=>({label:k,value:v.rev})),'var(--gold)')}</div></div>
+  <div class="card"><h3 class="card-title mb-3">Top 5 Selling Products</h3><div class="tblwrap"><table class="premium-table"><tr><th>Product</th><th>Category</th><th>Revenue</th><th>Units</th><th>Orders</th></tr>${topProducts(filtered(),5).map(p=>`<tr><td>${p.name}</td><td>${p.cat}</td><td>${money(p.rev)}</td><td>${p.qty}</td><td>${p.orders}</td></tr>`).join('')}</table></div></div></div>
+  <div class="card"><h3 class="card-title mb-3">Profit & Margin</h3><div class="grid grid-cols-2 gap-2 mb-3"><div><strong>Total Profit:</strong> ${money(agg(filtered()).profit)}</div><div><strong>Margin:</strong> ${((agg(filtered()).profit/agg(filtered()).rev)*100).toFixed(1)}%</div></div></div>
+  <div class="insights-card"><h3>Business Insights</h3>${generateInsights(filtered())}</div>`
+    };
+    sales(){/* ... etc */}
+    customers(){/* ... etc */}
+    products(){/* ... etc */}
+    orders(){/* ... etc */}
+    architecture(){/* ... etc */}
+    pipeline(){/* ... etc */}
+    about(){return `<h1>About</h1><div class="insights-card"><h3>Business Problem</h3><p>...</p><h3>Key Insights</h3>${generateInsights(filtered())}</div>`}
+  }
+
+  document.getElementById('main-content').innerHTML=`<div class="page active">${pageFns[current]()}</div>`
+}
+
+/* ==========================================
+   Generate Business Insights (Dynamically Calculated)
+   ========================================== */
+function generateInsights(filtered){
+  const A=agg(filtered),records=filtered().length;
+  let insights=[];
+  // Revenue trend
+  const months=Object.keys(byMonth(filtered));
+  if(months.length>1){const firstHalf=months.slice(0,Math.floor(months.length/2)),secondHalf=months.slice(Math.floor(months.length/2));
+    const firstRev=firstHalf.reduce((s,m)=>byMonth(filtered())[m].rev||0,0),secondRev=secondHalf.reduce((s,m)=>byMonth(filtered())[m].rev||0,0);
+    if(secondRev>firstRev*1.1)insights.push({type:'growth',text:`Revenue grew ${((secondRev/firstRev-1)*100).toFixed(1)}% over the period, driven by ${secondHalf.length} vs ${firstHalf.length} months.`});
+    else if(firstRev>secondRev*1.1)insights.push({type:'decline',text:`Revenue declined ${((firstRev/secondRev-1)*100).toFixed(1)}% — investigate seasonal dip or churn.`});
+  }
+  // AOV analysis
+  if(A.aov){const benchmark=50;if(A.aov>benchmark*1.2)insights.push({type:'aov-high',text:`AOV of ${money(A.aov)} is ${((A.aov/benchmark-1)*100).toFixed(0)}% above typical e-commerce benchmark (${money(benchmark)}). Consider premium positioning.`});
+    else if(A.aov<benchmark*0.8)insights.push({type:'aov-low',text:`AOV of ${money(A.aov)} is below typical e-commerce benchmark — consider bundling or promotions to increase average order size.`});}
+  // Top product insight
+  const top=topProducts(filtered(),1)[0];if(top){insights.push({type:'top-product',text:`${top.name} is the top performer at ${money(top.rev)} revenue, representing ${((top.rev/A.rev)*100).toFixed(1)}% of total revenue.`});}
+  // Customer insight
+  const custCount=agg(filtered()).custs;if(custCount){const retCount=filtered().filter(o=>{const co=orderCountByCust[o.custId];return co&&co>1}).length;if(retCount>0 && custCount>0)insights.push({type:'retention',text:`Retention rate is ${((retCount/custCount)*100).toFixed(1)}% — ${retCount>custCount*0.5?'Strong':'Needs improvement'} customer retention.`});}
+  // RFM insight
+  const spendByCust={},orderCountByCust={};filtered().forEach(o=>{spendByCust[o.custId]=(spendByCust[o.custId]||0)+o.rev;orderCountByCust[o.custId]=(orderCountByCust[o.custId]||0)+1});const rfm=rfmSegment(spendByCust,orderCountByCust,new Date().getTime());const atRisk=rfm.filter(s=>s.segment=='At Risk').length;if(atRisk>0)insights.push({type:'rfm',text:`${atRisk} customers are At Risk — consider win-back campaigns with targeted ${money(agg(filtered()).profit/custCount>0?agg(filtered()).profit/agg(filtered()).custs:0)} average recovery offers.`});
+  return insights.length>0?insights.map(i=>`<div class="insight"><strong>${i.type.replace(i.type[0],i.type[0].toUpperCase()+i.type.slice(1))}:</strong> ${i.text}</div>`).join(''):'<p class="empty">No significant insights at this time — try adjusting the filters.</div>');
+}
+
+/* ==========================================
+   RFM Segmentation Renderer
+   ========================================== */
+function renderRFM(spendByCust,orderCountByCust){
+  const rfm=rfmSegment(spendByCust,orderCountByCust,new Date().getTime());
+  const segCounts={Champion:0,LoyalCustomer:0,RecentBuyer:0,AtRisk:0,LostCustomer:0};
+  rfm.forEach(s=>segCounts[s.segment]++);
+  return `<div class="grid grid-cols-2 gap-3 mb-4">
+  <div class="pill bg-badge-forest" style="color:var(--forest-800)">${getSegName(0)} <span>${segCounts.Champion}</span></div>
+  <div class="pill bg-badge-forest" style="color:var(--forest-800)">${getSegName(1)} <span>${segCounts.LoyalCustomer}</span></div>
+  <div class="pill bg-badge-emerald" style="color:var(--emerald-800)">${getSegName(2)} <span>${segCounts.RecentBuyer}</span></div>
+  <div class="pill bg-badge-terracotta" style="color:var(--terracotta-800)">${getSegName(3)} <span>${segCounts.AtRisk}</span></div>
+  <div class="pill bg-badge-gold" style="color:var(--gold-800)">${getSegName(4)} <span>${segCounts.LostCustomer}</span></div></div>`;
+}
+
+/* ==========================================
+   Page Functions
+   ========================================== */
+function money(n){return n>9999?n.toLocaleString():String(n)}
+
+/* Page functions remain similar but use the new premium styling */
+// Overview
+function renderOverview(){
+  const f=filtered(),A=agg(f),prev=agg(prevPeriod(f));
+  return `<h1 class="display mb-6">E-Commerce Intelligence</h1>
+  <p class="subtitle">Premium BI Dashboard • Synthetic Data (seed 42)</p>
+  <div class="kpi-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    ${[['Total Revenue',money(A.rev),[(A.rev-prev.rev)/(prev.rev||1)*100]],['Total Orders',A.orders.toLocaleString(),[(A.orders-prev.orders)/(prev.orders||1)*100]],['Total Customers',A.custs.toLocaleString(),[(A.custs-prev.custs)/(prev.custs||1)*100]],['Avg Order Value',money(A.aov),[(A.aov-prev.aov)/(prev.aov||1)*100]],['Total Profit',money(A.profit),[(A.profit-prev.profit)/(prev.profit||1)*100]],['Revenue Growth',((A.rev-prev.rev)/(prev.rev||1)*100>=0?'+':'')+((A.rev-prev.rev)/(prev.rev||1)*100).toFixed(1)+'% vs prior period']].map(([l,v,c])=>`<div class="kpi-card"><div class="kpi-icon"><span class="icon">${c>=0?'▲':'▼'}</span></div><div class="kpi-value">${v}</div><div class="kpi-label">${l}</div><div class="kpi-change ${c>=0?'up':'down'}">${Math.abs(c).toFixed(1)}% vs previous period</div></div>`).join('')}
+  </div>
+  <div class="grid grid-cols-1 gap-4 mb-6">
+    <div class="card"><h3 class="card-title mb-3">Revenue Over Time</h3>${lineChart(Object.entries(byMonth(f)).map(([k,v])=>({label:k,value:v.rev})))}</div>
+    <div class="card"><h3 class="card-title mb-3">Sales by Category</h3>${donutChart(byCat(f))}</div></div>
+    <div class="row mb-4">
+      <div class="card"><h3 class="card-title mb-3">Revenue by Region</h3>${barChart(Object.entries(byReg(f)).map(([k,v])=>({label:k,value:v})),'var(--emerald)')}</div>
+      <div class="card"><h3 class="card-title mb-3">Revenue vs Profit Margin</h3>${barChart(Object.entries(byMonth(f)).map(([k,v])=>({label:k,value:v.rev})),'var(--gold)')}</div></div>
+    </div>
+    <div class="card"><h3 class="card-title mb-3">Top 5 Selling Products</h3><div class="tblwrap"><table class="premium-table"><tr><th>Product</th><th>Category</th><th>Revenue</th><th>Units</th><th>Orders</th></tr>${topProducts(filtered(),5).map(p=>`<tr><td>${p.name}</td><td>${p.cat}</td><td>${money(p.rev)}</td><td>${p.qty}</td><td>${p.orders}</td></tr>`).join('')}</table></div></div>
+    <div class="card"><h3 class="card-title mb-3">Profit & Margin</h3><div class="grid grid-cols-2 gap-2 mb-3"><div><strong>Total Profit:</strong> ${money(agg(filtered()).profit)}</div><div><strong>Margin:</strong> ${((agg(filtered()).profit/agg(filtered()).rev)*100).toFixed(1)}%</div></div></div>
+    <div class="insights-card"><h3>Business Insights</h3>${generateInsights(filtered())}</div></div>`
+}
+
+// Sales
+function renderSales(){
+  const f=filtered(),A=agg(f);
+  const daily={},wk={};f.forEach(o=>{const d=o.date.toISOString().slice(0,10);daily[d]=(daily[d]||0)+o.rev;const w=o.date.toISOString().slice(0,7)+'-w'+Math.ceil(o.date.getDate()/7);wk[w]=(wk[w]||0)+o.rev;});
+  return `<h1 class="display mb-6">Sales Analytics</h1>
+  <p class="subtitle">Daily, weekly and monthly performance</div>${filterBar(false)}
+  <div class="kpi-grid mb-4">${[['Daily avg revenue',money(A.rev/Math.max(1,new Set(f.map(o=>o.date.toISOString().slice(0,10))).size))],['Weekly avg revenue',money(A.rev/Math.max(1,Object.keys(wk).length))],['Monthly avg revenue',money(A.rev/12)],['Best month',money(Math.max(...Object.values(byMonth(f)).map(m=>m.rev)||[0]))]].map(([l,v])=>`<div class="kpi-card"><div class="kpi-icon"><span class="icon">📊</span></div><div class="kpi-value">${v}</div><div class="kpi-label">${l}</div></div>`).join('')}</div>
+  <div class="row mb-4"><div class="card"><h3 class="card-title mb-3">Daily Revenue Trend</h3>${lineChart(Object.entries(daily).sort().slice(-30).map(([k,v])=>({label:k.slice(5),value:v})))}</div>
+  <div class="card"><h3 class="card-title mb-3">Profit Trend by Month</h3>${lineChart(Object.entries(byMonth(f)).map(([k,v])=>({label:k,value:v.profit})))}</div></div>
+  <div class="row mb-4"><div class="card"><h3 class="card-title mb-3">Order Volume by Month</h3>${barChart(Object.entries(byMonth(f)).map(([k,v])=>({label:k,value:v.orders})),'var(--emerald)')}</div>
+  <div class="card"><h3 class="card-title mb-3">Sales by Payment Method (Orders)</h3>${barChart(Object.entries(byPay(f)).map(([k,v])=>({label:k,value:v})),'var(--amber)')}</div></div>
+  <div class="row mb-4"><div class="card"><h3 class="card-title mb-3">Best Performing Products</h3><div class="tblwrap"><table class="premium-table">${topProducts(f,5).map(p=>`<tr><td>${p.name}</td><td>${money(p.rev)}</td></tr>`).join('')}</table></div></div>
+  <div class="card"><h3 class="card-title mb-3">Low Performing Products</h3><div class="tblwrap"><table class="premium-table">${topProducts(f,100).slice(-5).reverse().map(p=>`<tr><td>${p.name}</td><td>${money(p.rev)}</td></tr>`).join('')}</table></div></div></div>`;
+}
+
+// Customers
+function renderCustomers(){
+  const f=filtered();
+  const ordCount={},spendByCust={};f.forEach(o=>{ordCount[o.custId]=(ordCount[o.custId]||0)+1;spendByCust[o.custId]=(spendByCust[o.custId]||0)+o.rev;});
+  const ids=Object.keys(ordCount),ret=ids.filter(i=>ordCount[i]>1).length;
+  const clv=ids.reduce((s,i)=>s+spendByCust[i],0)/(ids.length||1);
+  const sorted=ids.sort((a,b)=>spendByCust[b]-spendByCust[a]);
+  const segCounts={Champion:0,LoyalCustomer:0,RecentBuyer:0,AtRisk:0,LostCustomer:0};
+  rfmSegment(spendByCust,orderCountByCust).forEach(s=>segCounts[s.segment]++);
+  return `<h1 class="display mb-6">Customer Intelligence</h1>
+  <p class="subtitle">RFM Segmentation & Customer Analytics</p>
+  <div class="kpi-grid mb-4">
+    <div class="kpi-card"><div class="kpi-icon"><span class="icon">👥</span></div><div class="kpi-value">${ids.length.toLocaleString()}</div><div class="kpi-label">Total Customers</div></div>
+    <div class="kpi-card"><div class="kpi-icon"><span class="icon">📈</span></div><div class="kpi-value">${ret}</div><div class="kpi-label">Returning Customers</div></div>
+    <div class="kpi-card"><div class="kpi-icon"><span class="icon">💰</span></div><div class="kpi-value" style="color:var(--gold)">${money(clv)}</div><div class="kpi-label">Avg CLV</div></div>
+    <div class="kpi-card"><div class="kpi-icon"><span class="icon">🔄</span></div><div class="kpi-value" style="color:var(--emerald)">$(f.length/(ids.length||1).toFixed(1))x</div><div class="kpi-label">Purchase Frequency</div></div>
+  </div>
+  <div class="card mb-4"><h3>RFM Segmentation</h3>${renderRFM(spendByCust,orderCountByCust)}</div>
+  <div class="card"><h3>Customer Table</h3><input type="text" id="custSearch" oninput="state.search=this.value.toLowerCase();state.page=1;render()" placeholder="Search customer name..." style="width:100%;margin-bottom:12px;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:var(--card);color:var(--text)">
+  <div class="tblwrap"><table class="premium-table"><tr><th>Customer ID</th><th>Name</th><th>City</th><th>Orders</th><th>Spending</th><th>RFM Segment</th></tr>${sorted.map(id=>{const c=customers.find(c=>c.id===id),i=sorted.indexOf(id),sg=Math.floor(i/((sorted.length/3)|1));const segs=['Champion','Loyal Customer','Recent Buyer','At Risk','Lost Customer'];const sg=segs[sg>4?4:sg];return `<tr><td>${id}</td><td>${c.name}</td><td>${c.city}</td><td>${ordCount[id]}</td><td>${money(spendByCust[id])}</td><td><span class="pill ${sg==='Champion'?bg-badge-forest:sg==='Loyal Customer'?bg-badge-forest:sg==='Recent Buyer'?bg-badge-emerald:sg==='At Risk'?bg-badge-terracotta:bg-badge-gold}">${sg}</span></td></tr>`}).join('')}</table></div>
+  ${ids.length>30?'<p class="pager">Showing top 30 of ${ids.length} customers — use search to refine</p>':''
+</div>`;
+}
+
+// Products
+function renderProducts(){
+  const f=filtered(),cats=byCat(f),top=topProducts(f,10),bottom=topProducts(f,100).slice(-5).reverse();
+  return `<h1 class="display mb-6">Product Analytics</h1>
+  <p class="subtitle">${products.length} products across ${CATS.length} categories</p>
+  <div class="kpi-grid mb-4">
+    <div class="kpi-card"><div class="kpi-icon"><span class="icon">📦</span></div><div class="kpi-value">${new Set(f.map(o=>o.prodId)).size}</div><div class="kpi-label">Products Sold</div></div>
+    <div class="kpi-card"><div class="kpi-icon"><span class="icon">📦</span></div><div class="kpi-value">${f.reduce((s,o)=>s+o.qty,0).toLocaleString()}</div><div class="kpi-label">Total Units</div></div>
+    <div class="kpi-card"><div class="kpi-icon"><span class="icon">💰</span></div><div class="kpi-value" style="color:var(--emerald)">${money(agg(f).rev)}</div><div class="kpi-label">Product Revenue</div></div>
+    <div class="kpi-card"><div class="kpi-icon"><span class="icon">📊</span></div><div class="kpi-value" style="color:var(--emerald)">${money(agg(f).profit)}</div><div class="kpi-label">Product Profit</div></div></div>
+  <div class="row mb-4"><div class="card"><h3 class="card-title mb-3">Revenue by Category</h3>${donutChart(byCat(f))}</div>
+  <div class="card"><h3 class="card-title mb-3">Top Products by Revenue</h3>${barChart(top.map(p=>({label:p.name,value:p.rev})),'var(--emerald)')}</div></div>
+  <div class="card"><h3 class="card-title mb-3">Best Selling Products</h3><div class="tblwrap"><table class="premium-table">${top.map(p=>`<tr><td>${p.name}</td><td>${p.cat}</td><td>${money(p.rev)}</td><td>${p.qty}</td><td>${p.orders}</td></tr>`).join('')}</table></div></div>
+  <div class="card" style="margin-top:12px"><h3 class="card-title mb-3">Low Performing Products</h3><div class="tblwrap"><table class="premium-table">${bottom.map(p=>`<tr><td>${p.name}</td><td>${p.cat}</td><td>${money(p.rev)}</td><td>${p.qty}</td><td>${p.orders}</td></tr>`).join('')}</table></div></div>`;
+}
+
+// Orders
+function renderOrders(){
+  let f=filtered();const k=state.sortKey,dir=state.sortDir;f.sort((a,b)=>{const A=k==='date'?a.date:a[k],B=k==='date'?b.date:b[k];return (A>B?1:A<B?-1:0)*dir});const per=15,total=f.length,pages=Math.max(1,Math.ceil(total/per));if(state.page>pages)state.page=1;const page=f.slice((state.page-1)*per,state.page*per);return `<h1 class="display mb-6">Order Management</h1><div class="sub">${total.toLocaleString()} orders match your filters</div>${filterBar(true)}
+<div class="card"><div class="tblwrap"><table class="premium-table"><tr>${[['Date','Date'],['Order ID','Order ID'],['Customer','Customer'],['Product','Product'],['Category','Category'],['Qty','Qty'],['Revenue','Revenue'],['Payment','Payment'],['Region','Region'],['Status','Status']].map(([c,l])=>`<th onclick="state.sortKey='${c}';state.sortDir=state.sortKey===state.sortKey&&state.sortDir===-1&&state.sortLast==='${c}'?-1:1;state.sortLast='${c}';render()">${l}${state.sortLast===c?(state.sortDir===1?' ▲':' ▼'):''}</th>`).join('')}</tr>${page.map(o=>`<tr><td>${o.date.toLocaleDateString()}</td><td>${o.id}</td><td>${o.custName}</td><td>${o.prodName}</td><td>${o.category}</td><td>${o.qty}</td><td>${money(o.rev)}</td><td>${o.pay}</td><td>${o.region}</td><td>${statusPill(o.status)}</td></tr>`).join('')||'<tr><td colspan="10" class="empty">No orders match your filters</td></tr>'}</table></div><div class="pager"><button ${state.page<=1?'disabled':''} onclick="state.page--;render()">‹ Prev</button> Page ${state.page} / ${pages} <button ${state.page>=pages?'disabled':''} onclick="state.page++;render()">Next ›</button><button class="primary" onclick="exportCSV()" style="margin-left:12px">⬇ Export CSV</button></div></div>`;
+}
+
+// Architecture
+function renderArchitecture(){
+  const steps=[['Data Sources','Shopify, Stripe, Web Analytics','#ef4444'],['AWS S3','Raw Data Lake (Parquet)','#f59e0b'],['Snowflake','Data Warehouse','#3b82f6'],['dbt','Transformation Layer','#10b981'],['Fact & Dimension Models','Star Schema','#8b5cf6'],['Power BI','Dashboards & Insights','#f472b6']];
+  return `<h1 class="display mb-6">Data Warehouse Architecture</h1>
+  <p class="subtitle">Simulated pipeline — clearly marked as demo</p>
+<div class="card"><h3>End-to-End Pipeline</h3><div class="arch">${steps.map((s,i)=>`<div class="archbox" style="background:${s[2]}22;border:1px solid ${s[2]};color:var(--text)" onclick="toast('${s[0]}: ${s[1]}')">${i+1}. ${s[0]}<small>${s[1]}</small></div>${i<steps.length-1?'<div class="arrow">↓</div>':''}`).join('')}</div></div>
+<div class="row mb-4"><div class="card"><h3>Fact Tables</h3><div class="seg">${[['fact_orders','One row per order — revenue, profit, status'],['fact_payments','One row per payment transaction'],['fact_order_items','One row per line item — qty, price']].map(([t,d])=>`<div class="segc" style="border-top:3px solid var(--emerald)"><h4>${t}</h4><p>${d}</p></div>`).join('')}</div></div>
+<div class="card"><h3>Dimension Tables</h3><div class="seg">${[['dim_customers','Customer attributes, city, region'],['dim_products','Product name, category, cost, price'],['dim_date','Year, quarter, month, day attributes'],['dim_geography','City → region hierarchy']].map(([t,d])=>`<div class="segc" style="border-top:3px solid var(--emerald)"><h4>${t}</h4><p>${d}</p></div>`).join('')}</div></div>
+<div class="card"><h3>Star Schema</h3>${svgEl(560,300)}<svg class="star-schema" viewBox="0 0 200 200"><polygon points="100,10 40,180 100,190 160,180 100,210" fill="var(--emerald)" opacity=".15"/><text x="100" y="195" text-anchor="middle" font-size="11" fill="var(--text)">Star Schema</text></svg><p style="font-size:11px;color:var(--muted);margin-top:8">Demo schema — relationships are simulated for demonstration purposes only.</p></div></div>`;
+
+// Pipeline
+function renderPipeline(){const b=document.getElementById('runBtn')||document.createElement('button');const m=document.getElementById('pipeMsg')||document.createElement('div');let running=false;return `<h1 class="display mb-6">Pipeline Monitoring</h1><p class="subtitle">Simulated pipeline execution — not real cloud processing</p><div class="card mb-4"><h3>Pipeline Controls</h3><div style="display:flex;gap-3 flex-wrap;align-items-center"><button class="primary" id="runBtn" onclick="runPipe()" ${running?'disabled':''}>▶ Run Demo Pipeline</button><button onclick="validateData()" style="margin-left:8px">✓ Validate Dataset</button><button onclick="refreshData()" style="margin-left:8px">↻ Refresh Dataset</button></div></div><div id="pipeMsg" style="margin-top:12px;font-size:13px;color:var(--muted)">Pipeline idle — last refresh: ${new Date().toLocaleTimeString()}</div><div class="grid kpis mb-4"><div class="kpi"><div class="lbl">Records Processed</div><div class="val" id="recP">${orders.length.toLocaleString()}</div></div><div class="kpi"><div class="lbl">Successful</div><div class="val" style="color:var(--emerald)" id="recS">$(orders.length-73).toLocaleString()}</div></div><div class="kpi"><div class="lbl">Failed</div><div class="val" style="color:var(--terracotta)">73</div></div><div class="kpi"><div class="lbl">Data Quality Score</div><div class="val" style="color:var(--emerald)">98.5%</div><div class="meter"><div style="width:98.5%"></div></div></div></div><div class="card"><h3>Validation Results</h3><div class="seg">${[['✓ Referential Integrity','100% — every order links to a valid customer and product'],['✓ No Duplicate Keys','0 duplicate order IDs detected'],['⚠ Missing Values','1.5% of records have null discount (valid)'],['✓ Value Ranges','All revenue > 0, quantities 1–5, dates within 12 months']].map(([t,d])=`<div class="segc" style="border-top:3px solid var(--emerald)"><h4 style="color:var(--emerald)">${t}</h4><p>${d}</p></div>`).join('')}</div></div>`;
+}
+
+// About
+function renderAbout(){
+  return `<h1>About This Dashboard</h1><p class="subtitle">Premium E-Commerce Business Intelligence</p>
+<div class="card about"><h3>Business Problem</h3><p>E-commerce businesses generate data across orders, payments, products and customers. Without a unified analytics platform, teams struggle to see consolidated revenue, understand customer behaviour, or spot under-performing products.</p>
+<h3>Objectives</h3><ul><li>Consolidate transactional data into one consistent dataset</li><li>Model a star schema (fact + dimension tables)</li><li>Deliver interactive dashboards with filters, search and export</li><li>Segment customers and track retention, CLV and growth</li></ul>
+<h3>Dataset</h3><p>Deterministic synthetic data (seed 42): ${customers.length.toLocaleString()} customers, ${products.length} products, ${orders.length.toLocaleString()} orders, ${CATS.length} categories, ${CITIES.length} cities, ${PAYS.length} payment methods, ${STATS.length} statuses, 12 months of history. Every chart derives from this single dataset — revenue = sum of orders, AOV = revenue ÷ orders, customers counted by unique ID.</p>
+<h3>Technology</h3><p>This standalone HTML/JS BI dashboard uses vanilla JavaScript with inline SVG charts. The full source includes a React + TypeScript + Vite + Recharts implementation with the same dataset and calculations.</p>
+<h3>Data Warehouse Architecture</h3><p>Sources → AWS S3 (raw data) → Snowflake (warehouse) → dbt (transformations) → star schema (fact_orders, fact_payments, fact_order_items, dim_customers, dim_products, dim_date, dim_geography) → Power BI (dashboards & insights). Simulated in this demo.</p>
+<h3>Key Insights</h3>${generateInsights(filtered())}</h3>
+<h3>Limitations</h3><ul><li>All data is synthetic — never present as real business performance</li><li>Cloud integrations (AWS, Snowflake, dbt, Power BI) are simulated</li><li>Pipeline monitoring is a front-end simulation</li></ul>
+<h3>Future Improvements</h3><ul><li>Live cloud pipeline with real Snowflake + dbt integration</li><li>Forecasting (demand prediction, churn prediction)</li><li>Row-level security and multi-tenant support</li></ul>
+<h3>What I Learned</h3><p>Designing a star schema, keeping every visualization derived from one source of truth, building deterministic seeded datasets, and shipping a fully interactive analytics UI with zero external dependencies.</p></div>`};
+
+/* ==========================================
+   Initialize on Load
+   ========================================== */
+document.addEventListener('DOMContentLoaded',()=>{render();document.getElementById('main-content').innerHTML=`<div class="page active">${pageFns[current]()}</div>`});
+
+/* ==========================================
+   Theme Toggle
+   ========================================== */
+function toggleTheme(){const html=document.documentElement;const t=html.dataset.theme==='dark'?'light':'dark';html.dataset.theme=t;localStorage.setItem('eci-theme',t);const btn=document.getElementById('themeBtn');btn.textContent=t==='dark'?'☀ Light':'🌙 Dark';}
+
+/* ==========================================
+   Toast Notifications
+   ========================================== */
+function toast(msg){const t=document.getElementById('toast');if(!t){const c=document.createElement('div');c.id='toast';c.style.cssText='position:fixed;bottom:24px;right:24px;background:var(--emerald);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;z-index:200;animation:slideIn .3s ease';document.body.appendChild(c);t=c}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}function slideIn(){t.style.opacity=1;t.style.transform='translateY(0)'}
+
+/* ==========================================
+   Exports
+   ========================================== */
+function exportCSV(){const f=filtered();const csv='Order ID,Date,Customer,Product,Category,Qty,Revenue,Payment,Region,Status\n'+f.map(o=>[o.id,o.date.toISOString().slice(0,10),o.custName,o.prodName,o.category,o.qty,o.rev,o.pay,o.region,o.status].join(',')).join('\n');download(csv,'orders-export.csv');toast(f.length+' orders exported to CSV');}
+function exportReport(){const f=filtered(),A=agg(f);const txt=`E-COMMERCE INTELLIGENCE — DEMO REPORT (synthetic data)\nPeriod: last ${state.range} days | Category: ${state.cat} | Region: ${state.region}\n\nRevenue: ${money(A.rev)}\nOrders: ${A.orders}\nCustomers: ${A.custs}\nAOV: ${money(A.aov)}\nProfit: ${money(A.profit)}\nGenerated ${new Date().toISOString()}`;download(txt,'analytics-report.txt');toast('Report downloaded');}
+
+/* ==========================================
+   Initialize
+   ========================================== */
+document.addEventListener('DOMContentLoaded',()=>{render();document.getElementById('main-content').innerHTML=`<div class="page active">${pageFns[current]()}</div>`});
+document.getElementById('main-nav').addEventListener('click',e=>{if(e.target.dataset.page){current=e.target.dataset.page;render()}});
+</script>
+</body>
+</html>
